@@ -46,17 +46,19 @@ describe('getSnowflakeSetupSql', () => {
     )
     expect(sql).toContain('CREATE USER IF NOT EXISTS EXP_USER\n')
     expect(sql).toContain(
-      '  DEFAULT_ROLE = EXP_ROLE\n  DEFAULT_WAREHOUSE = EXP_WH\n',
+      '  DEFAULT_ROLE = EXP_ROLE\n  DEFAULT_WAREHOUSE = EXP_WH;\n',
     )
-    expect(sql).toContain("RSA_PUBLIC_KEY = '<PUBLIC_KEY>';")
+    expect(sql).toContain(
+      "ALTER USER EXP_USER SET RSA_PUBLIC_KEY = '<PUBLIC_KEY>';",
+    )
     expect(sql).not.toMatch(/FLAGSMITH/)
   })
 
-  it('matches the events columns in experimentation/snowflake/events.sql', () => {
+  it('matches the events columns in api/experimentation/warehouses/sql/snowflake/events.sql', () => {
     const eventsSql = fs.readFileSync(
       path.join(
         __dirname,
-        '../../../../../../../../experimentation/snowflake/events.sql',
+        '../../../../../../../../api/experimentation/warehouses/sql/snowflake/events.sql',
       ),
       'utf8',
     )
